@@ -1,7 +1,5 @@
 use std::{collections::HashMap, fs};
 
-use reqwest::Error;
-
 
 pub async fn day_one(){
     let path = "src/data/day_1.txt";
@@ -17,7 +15,7 @@ pub async fn day_one(){
                     id_count.insert(n, 1);
                 } 
             },
-            Err(e) => continue
+            Err(_) => continue
         };
         // println!("{id}, and");
     };
@@ -40,7 +38,6 @@ pub async fn day_one(){
         id_count.remove(&winners[i]);
         id_count.remove(&losers[i]);
     }
-    println!("{}", winners[0] * winners[1] * winners[2]);
-    println!("{:?}", losers);
-    println!("{}", losers[0] * losers[1] * losers[2]);
+    println!("day_1 task 1: {}", winners[0] * winners[1] * winners[2]);
+    println!("day_1 task 2: {}", losers[0] * losers[1] * losers[2]);
 }
